@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo
+    username: admin
+    password: password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+server:
+  tomcat:
+    max-threads: 100   # tuned for moderate CPU
+logging:
+  level:
+    root: DEBUG
